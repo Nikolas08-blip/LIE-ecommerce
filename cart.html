@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kicks - Cart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container nav-flex">
+      <div class="logo"><h2><a href="index.html">KICKS</a></h2></div>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+      <nav id="nav-links" class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html?category=all" class="nav-link" onclick="event.preventDefault(); setCategory('all')">All</a>
+        <a href="products.html?category=Men" class="nav-link" onclick="event.preventDefault(); setCategory('Men')">Men</a>
+        <a href="products.html?category=Women" class="nav-link" onclick="event.preventDefault(); setCategory('Women')">Women</a>
+        <a href="products.html?category=Kids" class="nav-link" onclick="event.preventDefault(); setCategory('Kids')">Kids</a>
+        <a href="cart.html" class="active">Cart <span class="cart-count">(0)</span></a>
+        <a href="login.html" id="auth-link">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Your Shopping Cart</h1>
+    <div id="cart-items"></div>
+    <div class="cart-summary">
+      <p class="summary-line">Subtotal: <strong>$<span id="cart-subtotal">0.00</span></strong></p>
+      <p class="summary-line">Estimated Delivery: <strong><span id="cart-shipping">$0.00</span></strong></p>
+      <h3>Total: $<span id="cart-total">0.00</span></h3>
+      <div class="cart-actions">
+        <a href="products.html" class="btn btn-outline">Continue Shopping</a>
+        <a href="checkout.html" class="btn btn-primary">Proceed to Checkout</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container">
+    <p>&copy; 2026 Kicks App. All rights reserved.</p>
+  </footer>
+
+  <div id="toast"></div>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

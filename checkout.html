@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kicks - Checkout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container nav-flex">
+      <div class="logo"><h2><a href="index.html">KICKS</a></h2></div>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+      <nav id="nav-links" class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html?category=all" class="nav-link" onclick="event.preventDefault(); setCategory('all')">All</a>
+        <a href="products.html?category=Men" class="nav-link" onclick="event.preventDefault(); setCategory('Men')">Men</a>
+        <a href="products.html?category=Women" class="nav-link" onclick="event.preventDefault(); setCategory('Women')">Women</a>
+        <a href="products.html?category=Kids" class="nav-link" onclick="event.preventDefault(); setCategory('Kids')">Kids</a>
+        <a href="cart.html">Cart <span class="cart-count">(0)</span></a>
+        <a href="login.html" id="auth-link">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container checkout-container">
+    <h1 class="page-title">Checkout</h1>
+
+    <div id="checkout-summary">
+      <h3>Order Summary</h3>
+      <div id="checkout-items-list"></div>
+      <hr>
+      <div class="summary-row">
+        <span>Subtotal:</span>
+        <span id="checkout-subtotal">$0.00</span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery Fee:</span>
+        <span id="checkout-shipping">$10.00</span>
+      </div>
+      <div class="summary-row summary-total">
+        <span>Total Amount:</span>
+        <span id="checkout-total">$0.00</span>
+      </div>
+    </div>
+
+    <form id="checkout-form">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required placeholder="John Doe">
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" required placeholder="john@example.com">
+      </div>
+      <div class="form-group">
+        <label for="phone">Contact Number</label>
+        <input type="tel" id="phone" required placeholder="09XX-XXX-XXXX">
+      </div>
+      <div class="form-group">
+        <label for="address">Delivery / Shipping Address</label>
+        <input type="text" id="address" required placeholder="123 Street, City">
+      </div>
+      <div class="form-group">
+        <label for="payment-method">Payment Method</label>
+        <select id="payment-method" class="full-select" required>
+          <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+          <option value="E-Wallet (GCash / Maya)">E-Wallet (GCash / Maya)</option>
+          <option value="Credit / Debit Card">Credit / Debit Card</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary full-btn">Confirm &amp; Place Order</button>
+    </form>
+  </main>
+
+  <footer class="container">
+    <p>&copy; 2026 Kicks App. All rights reserved.</p>
+  </footer>
+
+  <div id="toast"></div>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kicks - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container nav-flex">
+      <div class="logo"><h2><a href="index.html">KICKS</a></h2></div>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+       <nav id="nav-links" class="nav-links">
+        <a href="products.html?category=all" class="nav-link" onclick="event.preventDefault(); setCategory('all')">All</a>
+        <a href="products.html?category=Men" class="nav-link" onclick="event.preventDefault(); setCategory('Men')">Men</a>
+        <a href="products.html?category=Women" class="nav-link" onclick="event.preventDefault(); setCategory('Women')">Women</a>
+        <a href="products.html?category=Kids" class="nav-link" onclick="event.preventDefault(); setCategory('Kids')">Kids</a>
+        <a href="cart.html">Cart <span class="cart-count">(0)</span></a>
+        <a href="login.html" id="auth-link">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section style="text-align: center; padding: 3rem 1.5rem; background: var(--dark-ash); border: 1px solid var(--gold); border-radius: 14px; margin-bottom: 2.5rem;">
+      <span style="color: var(--gold); font-weight: 700; letter-spacing: 2px; font-size: 0.85rem;">LIMITED OFFER • FREE SHIPPING ON ORDERS OVER $150</span>
+      <h1 style="font-size: 2.5rem; margin: 0.5rem 0;">Step Into Comfort</h1>
+      <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Premium footwear for Men, Women, and Kids.</p>
+      
+      <form onsubmit="event.preventDefault(); const q = document.getElementById('home-search').value.trim(); window.location.href = `products.html?search=${encodeURIComponent(q)}`;" style="max-width: 480px; margin: 0 auto; display: flex; gap: 10px;">
+        <input type="text" id="home-search" placeholder="Search Nike, Adidas, Jordans, Vans...">
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+    </section>
+
+    <h2 style="margin-bottom: 1rem;">Shop by Category</h2>
+    <div class="grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 3rem;">
+      <div class="product-card" style="text-align: center;">
+        <h2>Men</h2>
+        <p>Performance runners & street classics</p>
+        <a href="products.html?category=Men" class="btn btn-primary">Shop Men</a>
+      </div>
+      <div class="product-card" style="text-align: center;">
+        <h2>Women</h2>
+        <p>Platforms, lifestyle & retro icons</p>
+        <a href="products.html?category=Women" class="btn btn-primary">Shop Women</a>
+      </div>
+      <div class="product-card" style="text-align: center;">
+        <h2>Kids</h2>
+        <p>Durable comfort for every step</p>
+        <a href="products.html?category=Kids" class="btn btn-primary">Shop Kids</a>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <h2>Featured Sneakers</h2>
+      <a href="products.html?category=all" class="btn btn-outline">View All (63)</a>
+    </div>
+    <div id="featured-grid" class="grid"></div>
+  </main>
+
+  <footer class="container" style="margin-top: 50px; padding: 20px 0; border-top: 1px solid #eee;">
+    <p>&copy; 2025 Kicks App.</p>
+  </footer>
+
+  <div id="toast"></div>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

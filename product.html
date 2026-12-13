@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kicks - Product Details</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container nav-flex">
+      <div class="logo"><h2><a href="index.html">KICKS</a></h2></div>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+      <nav id="nav-links" class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html?category=all" class="nav-link" onclick="event.preventDefault(); setCategory('all')">All</a>
+        <a href="products.html?category=Men" class="nav-link" onclick="event.preventDefault(); setCategory('Men')">Men</a>
+        <a href="products.html?category=Women" class="nav-link" onclick="event.preventDefault(); setCategory('Women')">Women</a>
+        <a href="products.html?category=Kids" class="nav-link" onclick="event.preventDefault(); setCategory('Kids')">Kids</a>
+        <a href="cart.html">Cart <span class="cart-count">(0)</span></a>
+        <a href="login.html" id="auth-link">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="product-detail">
+    <div class="product-detail-container">
+      <div class="product-image">
+        <img id="detail-img" src="" alt="Product Image">
+      </div>
+      <div class="product-info">
+        <span id="detail-category" class="detail-badge"></span>
+        <h1 id="detail-name">Loading...</h1>
+        <h2 id="detail-price">...</h2>
+        <p class="stock-status">● In Stock — Ready to Ship</p>
+        <p id="detail-desc"></p>
+
+        <div class="detail-options-row">
+          <div class="form-group">
+            <label for="size-select">Select Size (US):</label>
+            <select id="size-select">
+              <option value="">-- Choose Size --</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+            </select>
+          </div>
+
+          <div class="form-group qty-group">
+            <label for="qty-input">Quantity:</label>
+            <input type="number" id="qty-input" value="1" min="1" max="10">
+          </div>
+        </div>
+
+        <button id="add-btn" class="btn btn-primary detail-add-btn">Add to Cart</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container">
+    <p>&copy; 2026 Kicks App. All rights reserved.</p>
+  </footer>
+
+  <div id="toast"></div>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
